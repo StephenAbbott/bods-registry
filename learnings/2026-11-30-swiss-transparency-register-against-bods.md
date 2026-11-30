@@ -5,6 +5,7 @@ area: "documentation"
 source: []
 bods_versions: ["0.4"]
 upstream_issues:
+  - "https://github.com/openownership/data-standard/issues/789"
   - "https://github.com/openownership/data-standard/issues/785"
   - "https://github.com/openownership/data-standard/issues/786"
   - "https://github.com/openownership/data-standard/issues/787"
@@ -27,7 +28,7 @@ See the omnibus issue and the learnings dated 2026-11-30.
 
 ## Evidence
 
-- Crosswalk — LINK
+- Crosswalk — https://gist.github.com/StephenAbbott/49d654d4a7449b05a891a337db9050a4
 - TJPG, SR 955.3 — https://www.fedlex.admin.ch/eli/cc/2026/323/en
 - TJPV, SR 955.31 — https://www.fedlex.admin.ch/eli/cc/2026/364/de
-- Omnibus issue — LINK
+- Omnibus issue — https://github.com/openownership/data-standard/issues/789
