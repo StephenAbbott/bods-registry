@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/labels';
+---
+<Base title="Page not found">
+  <div class="page narrow">
+    <article>
+      <p class="eyebrow">Not found</p>
+      <h1>This page is not in the registry</h1>
+      <p class="lede">It may have been renamed. Try the <a href={url('/learnings/')}>learnings</a>, the <a href={url('/implementations/')}>implementations</a> or search.</p>
+    </article>
+  </div>
+</Base>

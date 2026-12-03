@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import LearningCard from '../components/LearningCard.astro';
+import ImplementationCard from '../components/ImplementationCard.astro';
+import { learnings, implementations, implementationNames, profileSummary, learningsFor } from '../lib/data';
+import { url, plural } from '../lib/labels';
+
+const L = await learnings();
+const I = await implementations();
+const X = await getCollection('extensions');
+const names = await implementationNames();
+const raised = L.filter((l) => l.data.status === 'raised' || l.data.status === 'resolved').length;
+---
+<Base title="BODS registry">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Beneficial Ownership Data Standard · in use</p>
+      <h1>What implementing BODS has taught us</h1>
+      <p class="lede">A community record of who has implemented the Beneficial Ownership Data Standard, how they extended it, and what each implementation revealed about the standard itself. Every claim links to public evidence, and every learning points at the issue on the standard it feeds.</p>
+      <div class="btns">
+        <a class="btn" href={url('/learnings/')}>Read the learnings</a>
+        <a class="btn ghost" href={url('/contribute/')}>Add an entry</a>
+      </div>
+    </div>
+    <div class="stats">
+      <a class="stat" href={url('/implementations/')}><b>{I.length}</b><span>{I.length === 1 ? 'implementation profile' : 'implementation profiles'}</span></a>
+      <a class="stat" href={url('/extensions/')}><b>{X.length}</b><span>{X.length === 1 ? 'registered extension' : 'registered extensions'}</span></a>
+      <a class="stat" href={url('/learnings/')}><b>{L.length}</b><span>{L.length === 1 ? 'learning' : 'learnings'}, {raised} raised upstream</span></a>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2 class="section-title">Latest learnings</h2>
+    <a href={url('/learnings/')}>All {plural(L.length, 'learning')} →</a>
+  </div>
+  <div class="grid">{L.slice(0, 6).map((e) => <LearningCard entry={e} sources={names} />)}</div>
+
+  <div class="section-head">
+    <h2 class="section-title">Implementations</h2>
+    <a href={url('/implementations/')}>All implementations →</a>
+  </div>
+  <div class="grid">{I.slice(0, 3).map((e) => <ImplementationCard entry={e} summary={profileSummary(e)} learningCount={learningsFor(e, L).length} />)}</div>
+
+  <div class="section-head"><h2 class="section-title">What this registry is</h2></div>
+  <div class="grid">
+    <div class="card"><h3>Implementation profiles</h3><p>One profile per use of BODS: national registers, register software, data publishers and republishers, analysis tools. Each records the BODS version, what was extended and what could not be modelled.</p><a class="foot" href={url('/implementations/')}>Browse profiles</a></div>
+    <div class="card"><h3>Extensions</h3><p>BODS permits extra fields and asks implementers to document them, but has no registry for doing so. This is one: rules an extension must follow, a template, and a validator.</p><a class="foot" href={url('/extensions/')}>How extensions work</a></div>
+    <div class="card"><h3>Learnings</h3><p>Dated notes on something an implementation revealed about the standard: an ambiguity, a documentation gap, a codelist that did not fit. Each feeds an issue on the standard.</p><a class="foot" href={url('/learnings/')}>Read the learnings</a></div>
+  </div>
+</Base>

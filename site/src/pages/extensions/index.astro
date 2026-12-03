@@ -1,0 +1,38 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url, longDate, fileUrl } from '../../lib/labels';
+import { REPO_URL } from '../../lib/repo.mjs';
+
+const X = (await getCollection('extensions')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const names = new Map((await getCollection('implementations')).map((e) => [e.data.slug, e.data.name]));
+const intro = await getEntry('guides', 'extensions-readme');
+const { Content } = intro ? await render(intro) : { Content: null };
+---
+<Base title="Extensions" section="extensions" description="A registry of documented extensions to the Beneficial Ownership Data Standard schema and codelists, and the rules an extension must follow." editPath={fileUrl('extensions/registry.json')} indexed>
+  <section class="hero" style="grid-template-columns:1fr">
+    <div>
+      <p class="eyebrow" data-pagefind-ignore>Extensions</p>
+      <h1>Documented additions to the schema</h1>
+      <p class="lede">BODS permits extended data and asks implementers to document their extensions, but provides no registry for doing so. Extensions listed here follow published rules and validate against the BODS 0.4 schema.</p>
+    </div>
+  </section>
+  {X.length === 0 ? (
+    <div class="empty">
+      <p style="margin:0 0 6px"><strong>No extensions are registered yet.</strong></p>
+      <p style="margin:0">If you have added fields or codes beyond the core schema, <a href={`${REPO_URL}/issues/new/choose`}>open an issue</a> or read <a href={url('/contribute/')}>how to register one</a>.</p>
+    </div>
+  ) : (
+    <div class="grid">
+      {X.map((x) => (
+        <a class="card" href={x.data.documentation_url}>
+          <div class="meta"><span class="chip area">{x.data.category}</span><span class="chip plain">{x.data.status}</span></div>
+          <h3>{x.data.name}</h3>
+          <p>{x.data.description}</p>
+          <div class="foot">BODS {x.data.bods_versions.join(', ')} · {x.data.maintainer.name}{x.data.used_by.length > 0 && ` · used by ${x.data.used_by.map((u) => names.get(u) ?? u).join(', ')}`} · registered {longDate(x.data.first_registered)}</div>
+        </a>
+      ))}
+    </div>
+  )}
+  {Content && <section class="page narrow" style="padding-top:40px"><div class="prose"><Content /></div></section>}
+</Base>

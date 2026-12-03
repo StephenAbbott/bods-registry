@@ -1,0 +1,52 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { implementations, learningsFor } from '../../lib/data';
+import { url, implType, implStatus, role, relationship, jurisdiction, longDate, issueLabel, editUrl, fileUrl } from '../../lib/labels';
+
+export async function getStaticPaths() {
+  return (await implementations()).map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+interface Props { entry: CollectionEntry<'implementations'> }
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const repoPath = `implementations/${entry.id}.md`;
+const linked = learningsFor(entry, await getCollection('learnings'));
+const extensions = new Map((await getCollection('extensions')).map((e) => [e.data.slug, e.data.name]));
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+<Base title={d.name} section="implementations" editPath={editUrl(repoPath)} indexed>
+  <div class="page">
+    <article>
+      <p class="eyebrow" data-pagefind-ignore><a href={url('/implementations/')} style="color:inherit;text-decoration:none">Implementation</a> · {implType(d.type)}</p>
+      <h1 data-pagefind-meta="title">{d.name}</h1>
+      <div class="byline" data-pagefind-ignore>
+        <span class={`chip ${d.status}`}>{implStatus(d.status)}</span>
+        <span>{d.organisation}</span>
+        <span aria-hidden="true">·</span><span>Last reviewed {longDate(d.last_reviewed)}</span>
+      </div>
+      <div class="prose"><Content /></div>
+    </article>
+    <dl class="facts" data-pagefind-ignore>
+      <dt>Organisation</dt><dd>{d.organisation_url ? <a href={d.organisation_url}>{d.organisation}</a> : d.organisation}</dd>
+      <dt>Type</dt><dd><a href={url(`/implementations/?type=${d.type}`)}>{implType(d.type)}</a></dd>
+      {d.jurisdictions.length > 0 && <><dt>Jurisdictions</dt><dd>{d.jurisdictions.map(jurisdiction).join(', ')}</dd></>}
+      <dt>BODS versions</dt><dd>{d.bods_versions.join(', ')}</dd>
+      <dt>Roles</dt><dd>{d.roles.map(role).join(', ')}</dd>
+      <dt>Status</dt><dd>{implStatus(d.status)}{d.since && `, since ${longDate(d.since)}`}</dd>
+      {d.data_url && <><dt>Data</dt><dd><a href={d.data_url}>{host(d.data_url)}</a></dd></>}
+      {d.repository_url && <><dt>Code</dt><dd><a href={d.repository_url}>{host(d.repository_url)}</a></dd></>}
+      <dt>Extensions</dt><dd>{d.extensions.length ? d.extensions.map((x) => <a href={url('/extensions/')}>{extensions.get(x) ?? x}</a>) : 'None'}</dd>
+      {linked.length > 0 && <>
+        <dt>Learnings ({linked.length})</dt>
+        <dd><ul>{linked.map((l) => <li style="margin:0 0 6px"><a href={url(`/learnings/${l.id}/`)}>{l.data.title}</a></li>)}</ul></dd>
+      </>}
+      {d.upstream_issues.length > 0 && <>
+        <dt>On the standard</dt>
+        <dd><ul>{d.upstream_issues.map((i) => <li><a href={i}>{issueLabel(i)}</a></li>)}</ul></dd>
+      </>}
+      <dt>Profile</dt><dd>{relationship(d.author_relationship)}. <a href={fileUrl(repoPath)}>View on GitHub</a> · <a href={editUrl(repoPath)}>Suggest a change</a></dd>
+    </dl>
+  </div>
+</Base>

@@ -1,0 +1,56 @@
+---
+// Filter chips over a list of cards. Each group filters on one data-* attribute; a card
+// whose attribute holds several space-separated values matches any of them. The choice
+// is kept in the address so a filtered list can be shared.
+interface Group { key: string; label: string; options: { value: string; label: string; count: number }[] }
+interface Props { groups: Group[]; target: string; noun: [string, string] }
+const { groups, target, noun } = Astro.props;
+---
+<div data-filters data-target={target} data-one={noun[0]} data-many={noun[1]}>
+  {groups.filter((g) => g.options.length > 1).map((g) => (
+    <div class="filters" role="group" aria-label={`Filter by ${g.label.toLowerCase()}`}>
+      <span class="lab">{g.label}</span>
+      <button class="f" type="button" data-key={g.key} data-value="" aria-pressed="true">All</button>
+      {g.options.map((o) => (
+        <button class="f" type="button" data-key={g.key} data-value={o.value} aria-pressed="false">{o.label}<span class="n">{o.count}</span></button>
+      ))}
+    </div>
+  ))}
+  <p class="count" aria-live="polite" data-count></p>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-filters]')) {
+    const cards = [...document.querySelectorAll<HTMLElement>(`${root.dataset.target} > .card`)];
+    const empty = document.querySelector<HTMLElement>(`${root.dataset.target} + .empty`);
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('button[data-key]')];
+    const state = new Map<string, string>();
+    const params = new URLSearchParams(location.search);
+    for (const b of buttons) if (b.dataset.value && params.get(b.dataset.key!) === b.dataset.value) state.set(b.dataset.key!, b.dataset.value);
+
+    function apply() {
+      let shown = 0;
+      for (const c of cards) {
+        const ok = [...state].every(([k, v]) => (c.dataset[k] ?? '').split(' ').includes(v));
+        c.hidden = !ok;
+        if (ok) shown++;
+      }
+      for (const b of buttons) b.setAttribute('aria-pressed', String((state.get(b.dataset.key!) ?? '') === b.dataset.value));
+      const n = (k: number) => `${k} ${k === 1 ? root.dataset.one : root.dataset.many}`;
+      root.querySelector('[data-count]')!.textContent = state.size ? `Showing ${shown} of ${n(cards.length)}` : n(cards.length);
+      if (empty) empty.hidden = shown > 0;
+      const q = new URLSearchParams(location.search);
+      for (const b of buttons) q.delete(b.dataset.key!);
+      for (const [k, v] of state) q.set(k, v);
+      const s = q.toString();
+      history.replaceState(null, '', s ? `?${s}` : location.pathname);
+    }
+    root.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-key]');
+      if (!b) return;
+      if (b.dataset.value) state.set(b.dataset.key!, b.dataset.value);
+      else state.delete(b.dataset.key!);
+      apply();
+    });
+    apply();
+  }
+</script>

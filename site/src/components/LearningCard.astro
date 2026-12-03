@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url, area, learningStatus, longDate } from '../lib/labels';
+interface Props { entry: CollectionEntry<'learnings'>; sources: Map<string, string> }
+const { entry, sources } = Astro.props;
+const d = entry.data;
+const names = d.source.map((s) => sources.get(s) ?? s);
+---
+<a class="card" href={url(`/learnings/${entry.id}/`)} data-area={d.area} data-status={d.status} data-source={d.source.join(' ')}>
+  <div class="meta"><span class="chip area">{area(d.area)}</span><span class={`chip ${d.status}`}>{learningStatus(d.status)}</span></div>
+  <h3>{d.title}</h3>
+  <p class="clamp">{d.summary}</p>
+  <div class="foot">{longDate(d.date)}{names.length > 0 && ` · ${names.join(', ')}`}</div>
+</a>

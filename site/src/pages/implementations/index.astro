@@ -1,0 +1,37 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ImplementationCard from '../../components/ImplementationCard.astro';
+import Filters from '../../components/Filters.astro';
+import { implementations, learnings, profileSummary, learningsFor, counts } from '../../lib/data';
+import { implType, implStatus, role, fileUrl } from '../../lib/labels';
+
+const I = await implementations();
+const L = await learnings();
+const intro = await getEntry('guides', 'implementations-readme');
+const { Content } = intro ? await render(intro) : { Content: null };
+const opts = (m: Map<string, number>, label: (v: string) => string) =>
+  [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([v, n]) => ({ value: v, label: label(v), count: n }));
+const groups = [
+  { key: 'type', label: 'Type', options: opts(counts(I, (i) => i.data.type), implType) },
+  { key: 'status', label: 'Status', options: opts(counts(I, (i) => i.data.status), implStatus) },
+  { key: 'roles', label: 'Role', options: opts(counts(I, (i) => i.data.roles), role) },
+];
+---
+<Base title="Implementations" section="implementations" description="Profiles of national registers, register software, publishers and tools that implement the Beneficial Ownership Data Standard." editPath={fileUrl('implementations/README.md')}>
+  <section class="hero" style="grid-template-columns:1fr">
+    <div>
+      <p class="eyebrow">Implementations</p>
+      <h1>Who uses BODS, and how</h1>
+      <p class="lede">One profile per implementation: the BODS version it uses, the role the standard plays, what was extended, and what could not be modelled. Departures from the standard are recorded, not scored.</p>
+    </div>
+  </section>
+  <Filters groups={groups} target="#impl-list" noun={['profile', 'profiles']} />
+  <div class="grid" id="impl-list">{I.map((e) => <ImplementationCard entry={e} summary={profileSummary(e)} learningCount={learningsFor(e, L).length} />)}</div>
+  <p class="empty" hidden>No profiles match these filters.</p>
+  {Content && (
+    <section class="page narrow" style="padding-top:50px">
+      <div class="prose"><h2>What a profile records</h2><Content /></div>
+    </section>
+  )}
+</Base>
