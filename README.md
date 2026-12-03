@@ -4,6 +4,8 @@ A community record of the [Beneficial Ownership Data Standard (BODS)](https://st
 
 This repository is **not** the standard. BODS is stewarded by [Open Ownership](https://www.openownership.org/) and maintained by [Open Data Services](https://opendataservices.coop/); the schema, codelists and documentation live in [openownership/data-standard](https://github.com/openownership/data-standard). The registry sits alongside it, in the space the standard deliberately leaves open: BODS [permits extended data](https://standard.openownership.org/en/main/standard/system/conformance.html#extending-the-schema) and asks implementers to document their extensions, but provides no registry, template or validator for doing so. This repository provides those three things, and a place to record implementation experience so that it can feed back into the standard's [feature tracker](https://github.com/orgs/openownership/projects/9/views/1).
 
+**Read it as a website:** <https://stephenabbott.github.io/bods-registry/>. The site is built from the files in this repository and updates whenever a change is merged; see [`site/`](site/).
+
 ## What is here
 
 | Folder | What it holds | Add one when… |

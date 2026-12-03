@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url, implType, implStatus, jurisdiction, plural } from '../lib/labels';
+interface Props { entry: CollectionEntry<'implementations'>; summary: string; learningCount: number }
+const { entry, summary, learningCount } = Astro.props;
+const d = entry.data;
+---
+<a class="card" href={url(`/implementations/${d.slug}/`)} data-type={d.type} data-status={d.status} data-roles={d.roles.join(' ')}>
+  <div class="meta"><span class="chip area">{implType(d.type)}</span><span class={`chip ${d.status}`}>{implStatus(d.status)}</span></div>
+  <h3>{d.name}</h3>
+  <p class="clamp">{summary}</p>
+  <div class="foot">{d.jurisdictions.map(jurisdiction).join(', ')}{d.bods_versions.length > 0 && ` · BODS ${d.bods_versions.join(', ')}`}{learningCount > 0 && ` · ${plural(learningCount, 'learning')}`}</div>
+</a>

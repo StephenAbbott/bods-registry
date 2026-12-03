@@ -1,0 +1,38 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import LearningCard from '../../components/LearningCard.astro';
+import Filters from '../../components/Filters.astro';
+import { learnings, implementationNames, counts } from '../../lib/data';
+import { area, learningStatus, LEARNING_STATUS_ORDER, fileUrl } from '../../lib/labels';
+
+const L = await learnings();
+const names = await implementationNames();
+const intro = await getEntry('guides', 'learnings-readme');
+const { Content } = intro ? await render(intro) : { Content: null };
+const byArea = counts(L, (l) => l.data.area);
+const byStatus = counts(L, (l) => l.data.status);
+const bySource = counts(L, (l) => l.data.source);
+const groups = [
+  { key: 'area', label: 'Area', options: [...byArea].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([v, n]) => ({ value: v, label: area(v), count: n })) },
+  { key: 'status', label: 'Status', options: [...byStatus].sort((a, b) => LEARNING_STATUS_ORDER.indexOf(a[0]) - LEARNING_STATUS_ORDER.indexOf(b[0])).map(([v, n]) => ({ value: v, label: learningStatus(v), count: n })) },
+  { key: 'source', label: 'Found by', options: [...bySource].sort((a, b) => b[1] - a[1]).map(([v, n]) => ({ value: v, label: names.get(v) ?? v, count: n })) },
+];
+---
+<Base title="Learnings" section="learnings" description="Dated notes recording something an implementation revealed about the Beneficial Ownership Data Standard, each pointing at the upstream issue it feeds." editPath={fileUrl('learnings/README.md')}>
+  <section class="hero" style="grid-template-columns:1fr">
+    <div>
+      <p class="eyebrow">Learnings</p>
+      <h1>What implementations revealed about the standard</h1>
+      <p class="lede">One observation each, with its evidence, why it matters for BODS, and the issue on the standard it feeds. Filter by the part of the standard it concerns, or by how far it has travelled upstream.</p>
+    </div>
+  </section>
+  <Filters groups={groups} target="#learning-list" noun={['learning', 'learnings']} />
+  <div class="grid" id="learning-list">{L.map((e) => <LearningCard entry={e} sources={names} />)}</div>
+  <p class="empty" hidden>No learnings match these filters.</p>
+  {Content && (
+    <section class="page narrow" style="padding-top:50px">
+      <div class="prose"><h2>How learnings are written</h2><Content /></div>
+    </section>
+  )}
+</Base>

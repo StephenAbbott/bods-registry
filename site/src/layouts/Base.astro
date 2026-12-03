@@ -1,0 +1,129 @@
+---
+import '../styles/global.css';
+import { url } from '../lib/labels';
+import { REPO_URL } from '../lib/repo.mjs';
+
+interface Props {
+  title: string;
+  description?: string;
+  section?: 'implementations' | 'extensions' | 'learnings' | 'contribute' | 'about';
+  editPath?: string;
+  /** Index this page for search. List pages are left out so a result is the entry itself. */
+  indexed?: boolean;
+}
+const { title, description = 'A community record of the Beneficial Ownership Data Standard (BODS) in use: who has implemented it, how they extended it, and what those implementations have taught us about the standard.', section, editPath, indexed = false } = Astro.props;
+const fullTitle = title === 'BODS registry' ? title : `${title} · BODS registry`;
+const nav = [
+  ['implementations', 'Implementations'],
+  ['extensions', 'Extensions'],
+  ['learnings', 'Learnings'],
+  ['contribute', 'Contribute'],
+  ['about', 'About'],
+] as const;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap bar">
+      <a class="logo" href={url('/')}>
+        <img src={url('/favicon.svg')} width="26" height="26" alt="" />BODS registry
+      </a>
+      <nav class="nav" aria-label="Main">
+        {nav.map(([key, label]) => (
+          <a href={url(`/${key}/`)} aria-current={section === key ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+      <button class="searchbtn" type="button" data-open-search aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <span class="label">Search the registry</span><span class="sr">Search</span><kbd>/</kbd>
+      </button>
+    </header>
+
+    <main id="main" class="wrap" data-pagefind-body={indexed ? '' : undefined}>
+      <slot />
+    </main>
+
+    <footer class="wrap foot-site">
+      <div class="cols">
+        <div>
+          <h2>About this site</h2>
+          <p>A readable view of the <a href={REPO_URL}>bods-registry</a> repository on GitHub, rebuilt whenever it changes. The registry is not the standard: BODS is stewarded by <a href="https://www.openownership.org/">Open Ownership</a>, and its schema and documentation live at <a href="https://standard.openownership.org/">standard.openownership.org</a>.</p>
+          <p>Content is released under <a href={`${REPO_URL}/blob/main/LICENSE-CONTENT`}>CC BY 4.0</a> (attribute "bods-registry contributors"); code under the <a href={`${REPO_URL}/blob/main/LICENSE`}>MIT Licence</a>.</p>
+        </div>
+        <div>
+          <h2>Take part</h2>
+          <ul>
+            <li><a href={url('/contribute/')}>How to contribute</a></li>
+            <li><a href={`${REPO_URL}/issues/new/choose`}>Suggest an entry</a></li>
+            {editPath && <li><a href={editPath}>Edit this page on GitHub</a></li>}
+          </ul>
+        </div>
+        <div>
+          <h2>Elsewhere</h2>
+          <ul>
+            <li><a href="https://standard.openownership.org/">The BODS standard</a></li>
+            <li><a href="https://github.com/openownership/data-standard/issues">Issues on the standard</a></li>
+            <li><a href={REPO_URL}>The repository</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="search" aria-label="Search the registry">
+      <button class="close" type="button" data-close-search aria-label="Close search">×</button>
+      <div id="search"></div>
+    </dialog>
+
+    <script is:inline define:vars={{ base: import.meta.env.BASE_URL.replace(/\/$/, '') }}>
+      (() => {
+        const dialog = document.querySelector('dialog.search');
+        let loaded = false;
+        async function load() {
+          if (loaded) return;
+          loaded = true;
+          const css = document.createElement('link');
+          css.rel = 'stylesheet';
+          css.href = `${base}/pagefind/pagefind-ui.css`;
+          document.head.append(css);
+          try {
+            await new Promise((ok, fail) => {
+              const s = document.createElement('script');
+              s.src = `${base}/pagefind/pagefind-ui.js`;
+              s.onload = ok; s.onerror = fail;
+              document.head.append(s);
+            });
+            new PagefindUI({ element: '#search', showSubResults: true, showImages: false, resetStyles: false });
+          } catch {
+            document.getElementById('search').innerHTML = '<p class="search-unavailable">Search is built with the site and is not available in development. Run <code>npm run build</code> and <code>npm run preview</code>.</p>';
+          }
+        }
+        async function open() {
+          await load();
+          dialog.showModal();
+          dialog.querySelector('input')?.focus();
+        }
+        document.querySelectorAll('[data-open-search]').forEach((b) => b.addEventListener('click', open));
+        dialog.querySelector('[data-close-search]').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+        document.addEventListener('keydown', (e) => {
+          const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? '');
+          if (e.key === '/' && !typing && !dialog.open) { e.preventDefault(); open(); }
+        });
+      })();
+    </script>
+  </body>
+</html>
