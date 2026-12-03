@@ -18,6 +18,8 @@ upstream_issues:
   - "https://github.com/openownership/data-standard/issues/551"
   - "https://github.com/openownership/data-standard/issues/466"
   - "https://github.com/openownership/data-standard/issues/780"
+  - "https://github.com/openownership/data-standard/issues/790"
+  - "https://github.com/openownership/data-standard/issues/791"
 learnings:
   - "2026-12-03-register-statements-beyond-unspecified-reason.md"
   - "2026-12-03-bods-aligned-vocabularies-change-meaning-in-transit.md"
@@ -51,7 +53,7 @@ Kyckr labels these as going beyond BODS v0.4. None is a BODS schema extension in
 - **`heldAs`**: the capacity an interest is held in (`Self`, `Trust`, `Firm`, `ControlOverTrust`, `ControlOverFirm`, `Nominee`), orthogonal to the interest type. For the six UK Register of Overseas Entities nominee codes, `Nominee` is set in both `type` and `heldAs`.
 - **`hasSignificantControl`**: whether an interest meets the jurisdiction's threshold. It can be true for an entity party, so it is not BODS's `beneficialOwnershipOrControl`, which only a natural person may carry.
 - **`disclosure.status`**: `Partial` or `Suppressed`, with the register's reason.
-- **Person fields**: `countryOfResidence`, `restrictions` (business prohibition, guardianship), `deceased`, `birthYear`.
+- **Person fields**: `countryOfResidence`, `restrictions` (business prohibition, guardianship), `deceased`, `birthYear`. Of these, only the country of residence has a place in BODS: an address of type `residence` that carries just the country.
 - **Totals**: `totalOwnership` and `totalVotingRights` per party, taken from the register's stated total, else the sum of interests that have not ended.
 - **Open vocabularies.** The docs say the vocabularies "extend as registers require it". BODS `interestType` and `unspecifiedReason` are closed.
 - **Shape differences** from BODS: date-times where BODS has dates; boolean `exclusiveMinimum`/`exclusiveMaximum` beside `minimum`/`maximum` where BODS uses the bound as a number; a full date or nothing in `birthDate`, so a month and year goes to `birthYear` only; free-text identifier `type` and `scheme`. See [the learning on aligned vocabularies](../learnings/2026-12-03-bods-aligned-vocabularies-change-meaning-in-transit.md).
@@ -63,7 +65,6 @@ These are things the profile carries that BODS v0.4 has no place for:
 - A register's flags about a declaration (discrepancy, sanctions listing, details differing from the authorities'), and the fact that a declaration was filed or is missing.
 - The capacity an interest is held in, separate from its type.
 - A party whose details are only partly published.
-- A person's country of residence, which the EU AML Regulation requires registers to hold.
 - An interest that is both direct and indirect.
 
 The documentation also shows the other direction: a register category that spans three roles, Germany's "Treugeber (Settlor), Trustee oder Protektor (§ 3 Abs. 3 Nr. 1 GwG)". Its worked example normalises this to `Settlor`, which states one role where the register stated a choice of three. The `original` text keeps what was disclosed. Germany is not in the November 2026 release.
@@ -72,7 +73,12 @@ The documentation also shows the other direction: a register category that spans
 
 - [Register statements beyond `unspecifiedReason`](../learnings/2026-12-03-register-statements-beyond-unspecified-reason.md): a second implementer, after the Nordic case on #389, needs codes for what a register says about a declaration, not only for why an owner is missing.
 - [BODS-aligned vocabularies change meaning in transit](../learnings/2026-12-03-bods-aligned-vocabularies-change-meaning-in-transit.md): reusing BODS codes outside BODS JSON is welcome, but four details (exclusive bounds, "publisher", date precision, categories that span roles) need a deliberate mapping on the way back to BODS.
-- `Both` bears on #551 (bundles of direct and indirect interests). `heldAs` bears on #466 (interest modelling). Country of residence bears on #780 (the AMLR crosswalk).
+- `Both` bears on #551 (bundles of direct and indirect interests). `heldAs` bears on #466 (interest modelling).
+- The implementation report is [#790](https://github.com/openownership/data-standard/issues/790). The guidance it led to, for formats that reuse BODS codelists without publishing BODS, is [#791](https://github.com/openownership/data-standard/issues/791).
+
+## Converting to BODS
+
+[bods-kyckr](https://github.com/StephenAbbott/bods-kyckr) is a third-party, open-source converter from Kyckr data to BODS v0.4 JSON. It is not a Kyckr product. Since December 2026 it reads the BO profile as well as Kyckr's UBO Verify V2 case hierarchy. Its README sets out the mapping for each field above. Its output passes the BODS v0.4 schema and lib-cove-bods' additional checks.
 
 ## Sources
 
