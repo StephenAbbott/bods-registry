@@ -16,6 +16,10 @@ A collection of **documented additional fields and/or codes**, consisting of:
 
 The layout is in [`TEMPLATE/`](TEMPLATE/). An extension lives in its own repository or in a directory of the implementer's repository; the registry links to it. Copies may also be held here under `extensions/<slug>/`.
 
+## What is not listed here
+
+Formats that reuse BODS codes or field names without publishing BODS JSON are not extensions in this sense. There is no BODS schema for them to patch, and their departures often change core meanings or add to closed codelists. What such a format adds, and how it differs from BODS, is recorded in the "What was extended or adapted" section of its [implementation profile](../implementations/). The [Kyckr profile](../implementations/kyckr.md) is an example.
+
 ## Normative rules
 
 An extension listed in this registry:
