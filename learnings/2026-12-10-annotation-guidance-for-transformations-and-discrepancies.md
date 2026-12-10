@@ -4,8 +4,9 @@ date: "2026-12-10"
 area: "documentation"
 source: ["opencheck"]
 bods_versions: ["0.4"]
-upstream_issues: []
-status: "needs-issue"
+upstream_issues:
+  - "https://github.com/openownership/data-standard/issues/792"
+status: "raised"
 summary: "BODS documents the annotation fields but not how to record a transformation (which value goes in the field, description and transformedContent) or a discrepancy report that is open or resolved; a guidance page with worked examples would close both gaps."
 ---
 
@@ -35,4 +36,5 @@ Documentation only: a guidance page on using annotations, with a worked example 
 - OpenCheck disagreement annotations: https://github.com/StephenAbbott/opencheck/blob/9bb8ade/docs/record-consistency.md#in-the-exported-bundle
 - Verification requirements, #366: https://github.com/openownership/data-standard/issues/366
 - Missing information and register flags, #389: https://github.com/openownership/data-standard/issues/389
+- Upstream issue, #792: https://github.com/openownership/data-standard/issues/792
 - Related learning: [Register annotations carry an author, a status and a reason code](2026-11-30-register-annotations-carry-author-and-reason.md)
