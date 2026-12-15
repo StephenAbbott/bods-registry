@@ -28,7 +28,7 @@ See the omnibus issue and the learnings dated 2026-11-30.
 
 ## Evidence
 
-- Crosswalk — https://gist.github.com/StephenAbbott/49d654d4a7449b05a891a337db9050a4
+- [Crosswalk](../crosswalks/swiss-tjpg-bods/README.md) in this repository, first published as a gist: https://gist.github.com/StephenAbbott/49d654d4a7449b05a891a337db9050a4
 - TJPG, SR 955.3 — https://www.fedlex.admin.ch/eli/cc/2026/323/en
 - TJPV, SR 955.31 — https://www.fedlex.admin.ch/eli/cc/2026/364/de
 - Omnibus issue — https://github.com/openownership/data-standard/issues/789
