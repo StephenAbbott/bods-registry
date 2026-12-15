@@ -27,6 +27,8 @@ learnings:
   - "2026-11-10-statementid-equal-to-recordid-hides-reference-bugs.md"
   - "2026-11-10-declaration-subject-for-republishers.md"
   - "2026-11-10-libcovebods-checks-miss-relationship-annotations.md"
+  - "2026-12-15-fibo-beneficial-owner-is-the-nominee-sense.md"
+  - "2026-12-15-bods-rdf-vocabulary-has-no-alignment-to-other-ontologies.md"
 author_relationship: "implementer"
 last_reviewed: "2026-11-10"
 ---
@@ -64,6 +66,8 @@ No schema extension. Three adaptations of note, all visible in the repository:
 - `statementId == recordId` hides consumers that join on the wrong id. See [the learning](../learnings/2026-11-10-statementid-equal-to-recordid-hides-reference-bugs.md).
 - `declarationSubject` is undefined for a republisher that merges sources. See [the learning](../learnings/2026-11-10-declaration-subject-for-republishers.md).
 - lib-cove-bods checks annotation pointers on entity statements only. See [the learning](../learnings/2026-11-10-libcovebods-checks-miss-relationship-annotations.md).
+- FIBO's "beneficial owner" is the nominee sense, not the AML sense, so it must not receive BODS beneficial owners. See [the learning](../learnings/2026-12-15-fibo-beneficial-owner-is-the-nominee-sense.md) and the [BODS to FIBO crosswalk](../crosswalks/bods-fibo/README.md).
+- The BODS RDF vocabulary has no published alignment to other ontologies; the FIBO crosswalk is a first candidate. See [the learning](../learnings/2026-12-15-bods-rdf-vocabulary-has-no-alignment-to-other-ontologies.md).
 - Mapping thirty source vocabularies onto the 23 interest types is a ready-made coverage test for any proposal under [#466](https://github.com/openownership/data-standard/issues/466).
 
 ## Sources

@@ -13,6 +13,7 @@ This repository is **not** the standard. BODS is stewarded by [Open Ownership](h
 | [`implementations/`](implementations/) | One profile per implementation of BODS: national registers, register software, data publishers and republishers, analysis tools. Each profile records the BODS version, the role BODS plays, what was extended, what could not be modelled, and links to public evidence. | You know of a live, piloted or historic use of BODS that is documented publicly. |
 | [`extensions/`](extensions/) | A registry of documented extensions to the BODS schema and codelists (`registry.json`), the normative rules an extension must follow, and a template repository layout. | An implementer has added fields or codes beyond the core schema and is willing to document them. |
 | [`learnings/`](learnings/) | Dated notes recording something an implementation revealed about the standard: an ambiguity, a documentation gap, a modelling pattern worth generalising, a codelist that did not fit. Each entry points at the upstream issue it feeds. | Working with BODS data surfaced something the standard's maintainers should know. |
+| [`crosswalks/`](crosswalks/) | Term-by-term comparisons between BODS and another vocabulary or ontology (so far FIBO), with machine-readable alignments where they exist. | You have compared BODS with another model and can say where each term lands. |
 | [`scripts/`](scripts/) | `validate.py`, which checks every file above against its schema or template. Runs in CI on every push and pull request. | — |
 
 ## Ground rules
