@@ -1,0 +1,215 @@
+# BODS v0.4 RDF vocabulary to FIBO: an alignment for discussion, not a standard.
+#
+# Read crosswalks/bods-fibo/README.md first: the table there gives the reason for
+# every line below, and the places where no FIBO term fits.
+#
+# Rules this file follows
+# - Only SKOS mapping properties. No owl:equivalentClass, rdfs:subClassOf or
+#   owl:sameAs, so loading this file next to BODS and FIBO lets no reasoner infer
+#   anything about either vocabulary.
+# - Subject is always a BODS term, object always a FIBO (or OMG Commons) term.
+#   skos:broadMatch: the FIBO term is broader. skos:narrowMatch: the FIBO term is
+#   narrower. skos:relatedMatch: an associative link, used where a BODS interest
+#   type meets the FIBO *party role* that the interested party plays, and where
+#   the meanings overlap without either containing the other.
+# - BODS interest types are classes of interest (one per interestType code). FIBO
+#   models each ownership or control as a situation (EntityOwnership, DeJureControl,
+#   BoardMembership ...) in which a party plays a role (Shareholder,
+#   VotingShareholder, BoardMember ...). So most interest types get one match to
+#   a situation and one relatedMatch to a role.
+# - Codelist values use https://vocab.openownership.org/codelists# , the
+#   namespace the BODS RDF quick reference gives. The published 0.4.0 Turtle
+#   declares https://standard.openownership.org/codelists# instead.
+#
+# Deliberately NOT mapped (see the README):
+# - bods:beneficialOwnershipOrControl has no FIBO counterpart. In particular it is
+#   NOT fibo-be-oac-cown:BeneficialOwner, which is the nominee sense (benefit
+#   without title), not the anti-money-laundering sense BODS uses.
+# - GLEIF accounting consolidation, which republishers carry in BODS as
+#   otherInfluenceOrControl with beneficialOwnershipOrControl false, belongs on
+#   fibo-be-le-lei:isDirectlyConsolidatedBy / isUltimatelyConsolidatedBy, NOT on
+#   fibo-be-oac-opty:DirectConsolidation, UltimateConsolidation (subclasses of
+#   EntityOwnership) or fibo-be-oac-cctl:GlobalUltimateParent (a subclass of
+#   TotalOwner, so a reasoner would make every ultimate parent a 100% owner).
+#
+# Checked on 15 December 2026 against bods-vocabulary-0.4.0.ttl (openownership/bodsld)
+# and the FIBO master/latest modules named in the prefixes (all at Release maturity),
+# with check_alignment.py in this folder.
+#
+# Licence: CC BY 4.0, bods-registry contributors.
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix bods: <https://vocab.openownership.org/terms#> .
+@prefix codes: <https://vocab.openownership.org/codelists#> .
+@prefix cmns-org: <https://www.omg.org/spec/Commons/Organizations/> .
+@prefix fibo-fnd-oac-own: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> .
+@prefix fibo-fnd-oac-ctl: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Control/> .
+@prefix fibo-fnd-aap-ppl: <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/> .
+@prefix fibo-be-oac-opty: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties/> .
+@prefix fibo-be-oac-cpty: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/ControlParties/> .
+@prefix fibo-be-oac-cown: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateOwnership/> .
+@prefix fibo-be-oac-cctl: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateControl/> .
+@prefix fibo-be-oac-exec: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/Executives/> .
+@prefix fibo-be-tr-tr: <https://spec.edmcouncil.org/fibo/ontology/BE/Trusts/Trusts/> .
+@prefix fibo-be-le-lei: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/> .
+
+<https://github.com/StephenAbbott/bods-registry/blob/main/crosswalks/bods-fibo/bods-fibo-alignment.ttl>
+    a owl:Ontology ;
+    rdfs:label "BODS v0.4 to FIBO alignment (draft)"@en ;
+    dcterms:description "SKOS mappings from the Beneficial Ownership Data Standard v0.4 RDF vocabulary to the Financial Industry Business Ontology (FIBO) ownership and control modules. A draft for discussion with Open Ownership and FIBO users; mapping properties only, no logical axioms."@en ;
+    dcterms:created "2026-12-15" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:seeAlso <https://github.com/StephenAbbott/bods-registry/blob/main/crosswalks/bods-fibo/README.md> .
+
+# ---------------------------------------------------------------------------
+# Interest types: ownership
+# ---------------------------------------------------------------------------
+
+bods:Shareholding
+    skos:broadMatch fibo-be-oac-opty:EntityOwnership ;      # FIBO ownership also covers partners, investors
+    skos:relatedMatch fibo-be-oac-cown:Shareholder ,         # role of the interested party
+                      fibo-be-oac-cown:Shareholding .        # in FIBO, the shares themselves (a financial asset)
+
+# ---------------------------------------------------------------------------
+# Interest types: control
+# ---------------------------------------------------------------------------
+
+bods:VotingRights
+    skos:broadMatch fibo-fnd-oac-ctl:DeJureControl ;
+    skos:relatedMatch fibo-be-oac-cctl:VotingShareholder .   # FIBO: a subclass of Shareholder
+
+bods:AppointmentOfBoard
+    skos:broadMatch fibo-be-oac-exec:BoardCompositionControl . # FIBO also covers nominating, not only the absolute right to appoint
+
+bods:ControlViaCompanyRulesOrArticles
+    skos:broadMatch fibo-fnd-oac-ctl:DeJureControl ;
+    skos:relatedMatch fibo-be-oac-cpty:ContractualControl ,  # where the control is by shareholder agreement
+                      fibo-be-oac-cpty:DeJureControllingInterestParty .
+
+bods:ControlByLegalFramework
+    skos:broadMatch fibo-fnd-oac-ctl:DeJureControl ;
+    skos:relatedMatch fibo-be-oac-cpty:DeJureControllingInterestParty .
+
+bods:OtherInfluenceOrControl
+    skos:broadMatch fibo-fnd-oac-ctl:Control ;              # BODS: anything not shares, votes or board appointment, de jure or de facto
+    skos:relatedMatch fibo-fnd-oac-ctl:DeFactoControl ,
+                      fibo-be-oac-cpty:InfluenceBasedDeFactoControl ,
+                      fibo-be-oac-cpty:EntityControllingParty .
+
+bods:RightsGrantedByContract
+    skos:relatedMatch fibo-be-oac-cpty:ContractualControl ,
+                      fibo-be-oac-opty:InvestorContract .
+
+bods:ConditionalRightsGrantedByContract
+    skos:relatedMatch fibo-be-oac-cpty:ContractualControl .  # FIBO has no way to say the right is conditional
+
+# ---------------------------------------------------------------------------
+# Interest types: offices (roles, which FIBO treats as control and BODS does not
+# flag as beneficial ownership or control by themselves)
+# ---------------------------------------------------------------------------
+
+bods:SeniorManagingOfficial
+    skos:relatedMatch fibo-be-oac-exec:PrincipalParty ,      # "controlling party responsible for the management of daily business operations"
+                      fibo-be-oac-exec:CorporateOfficer ,
+                      fibo-be-oac-exec:Executive .
+
+bods:BoardMember
+    skos:closeMatch fibo-be-oac-exec:BoardMembership ;       # FIBO: a subclass of Control
+    skos:relatedMatch fibo-be-oac-exec:BoardMember .
+
+bods:BoardChair
+    skos:broadMatch fibo-be-oac-exec:BoardMembership ;       # FIBO has no chair
+    skos:relatedMatch fibo-be-oac-exec:BoardMember .
+
+# ---------------------------------------------------------------------------
+# Interest types: trusts and other legal arrangements
+# ---------------------------------------------------------------------------
+
+bods:Settlor
+    skos:relatedMatch fibo-be-tr-tr:Trustor .                # FIBO: trusts only; BODS: any legal arrangement
+
+bods:Trustee
+    skos:relatedMatch fibo-be-tr-tr:Trustee .
+
+bods:BeneficiaryOfLegalArrangement
+    skos:relatedMatch fibo-be-tr-tr:TrustBeneficiary .
+
+# bods:Protector: no FIBO term.
+
+# ---------------------------------------------------------------------------
+# Interest types: nominees, and FIBO's sense of "beneficial"
+# ---------------------------------------------------------------------------
+
+bods:Nominee
+    skos:relatedMatch fibo-be-oac-exec:ControllingNominee .  # FIBO: holds title to an asset; BODS: acts for the nominator in any capacity
+
+bods:Nominator
+    skos:relatedMatch fibo-be-oac-cown:BeneficialOwnership , # FIBO's beneficial owner is the party behind a nominee holding,
+                      fibo-be-oac-cown:BeneficialOwner .     # which BODS calls the nominator
+
+# ---------------------------------------------------------------------------
+# Interest types: economic rights
+# ---------------------------------------------------------------------------
+
+bods:RightsToProfitOrIncome
+    skos:relatedMatch fibo-be-oac-cown:BeneficialOwnership .
+
+bods:RightToProfitOrIncomeFromAssets
+    skos:relatedMatch fibo-be-oac-cown:BeneficialOwnership .
+
+bods:EnjoymentAndUseOfAssets
+    skos:relatedMatch fibo-be-oac-cown:BeneficialOwnership .
+
+# bods:RightsToSurplusAssetsOnDissolution: no FIBO term.
+# bods:UnknownInterest, bods:UnpublishedInterest: no FIBO term.
+
+# ---------------------------------------------------------------------------
+# Relationship properties
+# ---------------------------------------------------------------------------
+
+bods:interestedParty
+    skos:relatedMatch fibo-be-oac-opty:hasOwningEntity ,
+                      fibo-fnd-oac-ctl:hasPartyInControl .
+
+bods:subject
+    skos:relatedMatch fibo-be-oac-opty:hasOwnedEntity ,
+                      fibo-fnd-oac-ctl:involvesControlledThing .
+
+bods:shareExact
+    skos:closeMatch fibo-be-le-lei:hasOwnershipPercentage .  # one decimal, "if known"; scale not stated in FIBO. BODS: 0 to 100.
+
+# bods:shareMinimum, shareMaximum, shareExclusiveMinimum, shareExclusiveMaximum: no FIBO term (no ranges).
+# bods:directOrIndirect: FIBO names direct ownership only (hasDirectOwnership, hasDirectOwningEntity).
+# bods:beneficialOwnershipOrControl: no FIBO term. Not fibo-be-oac-cown:BeneficialOwner.
+
+bods:startDate
+    skos:relatedMatch fibo-fnd-oac-ctl:isInitiallyControlledOn .
+
+# ---------------------------------------------------------------------------
+# Records and entity types
+# ---------------------------------------------------------------------------
+
+# bods:Person and bods:Entity are the *record details* about a person or entity,
+# not the person or entity, so they are related, not matched.
+bods:Person
+    skos:relatedMatch fibo-fnd-aap-ppl:Person .
+
+bods:Entity
+    skos:relatedMatch cmns-org:LegalEntity .
+
+codes:RegisteredEntity
+    skos:relatedMatch cmns-org:LegalEntity ;
+    skos:narrowMatch fibo-be-le-lei:LEIRegisteredEntity .    # registered for an LEI: a narrower class of registered entity
+
+codes:LegalEntity
+    skos:relatedMatch cmns-org:LegalEntity .
+
+codes:Arrangement
+    skos:narrowMatch fibo-be-tr-tr:Trust .                   # FIBO's Trust is also a legal entity; a BODS arrangement has no legal identity
+
+# codes:AnonymousEntity, codes:UnknownEntity: no FIBO term.
+# codes:State, codes:StateBody: FIBO's Government Entities (GE) domain, not yet checked.
