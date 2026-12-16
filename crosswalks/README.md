@@ -4,6 +4,7 @@ Term-by-term comparisons between BODS and another standard, vocabulary, ontology
 
 | Crosswalk | Target | Written | Files |
 |---|---|---|---|
+| [BODS v0.4 to W3C PROV-O](bods-prov-o/README.md) | The W3C provenance ontology, against BODS' sources, dates, publication details and annotations, and the terms OpenCheck adds | 16 December 2026 | Tables, SKOS Turtle alignment, worked example (TriG), check script |
 | [BODS v0.4 to FIBO](bods-fibo/README.md) | EDM Council's Financial Industry Business Ontology, ownership and control modules | 15 December 2026 | Table, SKOS Turtle alignment, check script |
 | [EU beneficial ownership formats to BODS v0.4](eu-2026-2354-bods/README.md) | Commission Implementing Regulation (EU) 2026/2354, formats for submitting beneficial ownership information to central registers | 4 November 2026 | Table |
 | [AMLA final draft CDD standards to BODS v0.4](amla-cdd-rts-bods/README.md) | AMLA's final draft regulatory technical standards on customer due diligence (AMLR Article 28(1)) | 10 November 2026 | Table |

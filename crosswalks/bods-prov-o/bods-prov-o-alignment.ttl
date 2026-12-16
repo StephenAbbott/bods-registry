@@ -1,0 +1,137 @@
+# BODS v0.4 RDF vocabulary to W3C PROV-O: an alignment for discussion, not a standard.
+#
+# Read crosswalks/bods-prov-o/README.md first: the tables there give the reason
+# for every line below, and the places where no PROV term fits.
+#
+# Rules this file follows
+# - Only SKOS mapping properties. No rdfs:subClassOf, rdfs:subPropertyOf or OWL
+#   axiom, so loading this file next to BODS and PROV-O lets no reasoner infer
+#   anything about either vocabulary.
+# - Subject is a BODS term, or one of OpenCheck's own terms (oc:, the last
+#   section); object is always a PROV-O term.
+#   skos:broadMatch: the PROV term is broader, and is where an rdfs:subClassOf or
+#   rdfs:subPropertyOf could later be declared. skos:closeMatch: interchangeable
+#   for most purposes. skos:relatedMatch: the two are connected, but one is not a
+#   kind of the other; the note says how.
+# - A subject with a skos:editorialNote and no match is deliberately NOT mapped.
+#   The note says why. These matter as much as the mappings: bods:statementDate
+#   is not a time of the statement, and a closed record is not an invalidation.
+# - Codelist values use https://vocab.openownership.org/codelists# , the
+#   namespace the BODS RDF quick reference gives. The published 0.4.0 Turtle
+#   declares https://standard.openownership.org/codelists# instead.
+# - The oc: terms are OpenCheck's, one republisher's additions to its own RDF
+#   export. Their namespace document is not published, so they are checked
+#   against nothing. Four of them (oc:readAs, oc:sourceAsOf, oc:softwareVersion,
+#   oc:softwareCommit) were added by OpenCheck pull request 865, which was open
+#   on the day this was written.
+#
+# PROV-O: https://www.w3.org/TR/prov-o/ (W3C Recommendation, 30 April 2013)
+# PROV-DC, cited where it already maps the matching Dublin Core term:
+# https://www.w3.org/TR/prov-dc/ (W3C Working Group Note, 30 April 2013)
+#
+# Checked on 16 December 2026 against bods-vocabulary-0.4.0.ttl (openownership/bodsld)
+# and http://www.w3.org/ns/prov-o, with check_alignment.py in this folder.
+#
+# Licence: CC BY 4.0, bods-registry contributors.
+
+@prefix bods: <https://vocab.openownership.org/terms#> .
+@prefix codes: <https://vocab.openownership.org/codelists#> .
+@prefix oc:   <https://opencheck.world/ns#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# ---------------------------------------------------------------------------
+# BODS RDF vocabulary: classes
+# ---------------------------------------------------------------------------
+
+bods:Statement skos:broadMatch prov:Entity ;
+    skos:note "A statement is a fixed piece of data with an identifier, which is what PROV calls an entity. OpenCheck's statementId names the content, so two reads that find the same record give the same entity." .
+
+bods:RecordDetails skos:broadMatch prov:Entity ;
+    skos:note "The record (recordId) is the more general thing a statement is one version of. A statement is a prov:specializationOf its record: see bods:recordDetails below." .
+
+bods:Agent skos:closeMatch prov:Agent ;
+    skos:note "BODS uses one Agent class for a publisher, an asserter and an annotation's author. PROV divides agents into prov:Person, prov:Organization and prov:SoftwareAgent, which BODS does not record." .
+
+bods:Source skos:relatedMatch prov:Entity ;
+    skos:note "A BODS Source node describes three things at once: the record at the source (url, description, type), who asserted it (assertedBy) and the act of fetching it (retrievedAt). In PROV these are an entity, an agent and an activity. The nearest single match is the source record, an entity." .
+
+bods:OfficialRegister skos:relatedMatch prov:PrimarySource ;
+    skos:note "PROV defines a primary source as one produced by an agent with direct experience and knowledge of the topic. A register's own record is that; an aggregator's copy (bods:ThirdParty) is not. So bods:source to an OfficialRegister source can be read as prov:hadPrimarySource, and to a ThirdParty source as plain prov:wasDerivedFrom." .
+
+bods:Annotation skos:broadMatch prov:Entity ;
+    skos:note "An annotation is itself a piece of data with an author and a date." .
+
+codes:Transformation skos:relatedMatch prov:Derivation ;
+    skos:note "A transformation annotation says a value was derived from the source's value by a stated rule, which is what a qualified derivation records. PROV works on whole entities and has no pointer to a field, so the annotation's statementPointerTarget has no PROV counterpart." .
+
+# ---------------------------------------------------------------------------
+# BODS RDF vocabulary: properties
+# ---------------------------------------------------------------------------
+
+bods:source skos:broadMatch prov:wasDerivedFrom ;
+    skos:note "Statement to the record it was mapped from. PROV-DC maps dct:source the same way. Narrowed to prov:hadPrimarySource when the source is an official register." .
+
+bods:assertedBy skos:broadMatch prov:wasAttributedTo ;
+    skos:note "The agent whose claim this is. In BODS it hangs off the Source node; in PROV the attribution belongs on the source record (the entity)." .
+
+bods:publisher skos:broadMatch prov:wasAttributedTo ;
+    skos:note "PROV-DC maps dct:publisher to prov:wasAttributedTo. Attribution of the published statement, not of the claim inside it: OpenCheck publishes a statement whose claim is Companies House's." .
+
+bods:publicationDate skos:broadMatch prov:generatedAtTime ;
+    skos:note "PROV-DC maps dct:issued to prov:generatedAtTime. The moment the published statement came to exist. A date, where PROV expects a date-time." .
+
+bods:retrievedAt skos:relatedMatch prov:endedAtTime ;
+    skos:note "The end of the retrieval activity, equally the prov:generatedAtTime of the publisher's own copy of the source record. It is not a time of the statement, and not a time of the source record." .
+
+bods:createdBy skos:broadMatch prov:wasAttributedTo ;
+    skos:note "PROV-DC maps dct:creator the same way." .
+
+bods:creationDate skos:broadMatch prov:generatedAtTime ;
+    skos:note "PROV-DC maps dct:created the same way." .
+
+bods:recordDetails skos:relatedMatch prov:specializationOf ;
+    skos:note "Statement to record. A statement shares the record's identity and fixes its content at one moment, which is PROV's specialization. A later statement of the same record is a prov:wasRevisionOf the earlier one; BODS 0.4 has no property for that link." .
+
+bods:annotation skos:relatedMatch prov:wasInfluencedBy ;
+    skos:note "Loose. An annotation is about a statement; PROV has no 'is about' relation. The annotation is better described as an entity prov:wasDerivedFrom the statement it comments on." .
+
+bods:statementDate
+    skos:editorialNote "Deliberately not mapped. It is the date the SOURCE declared the information, so it is a time of the source record, never of the statement OpenCheck publishes. Mapping it to prov:generatedAtTime on the statement would be false. Where it must be expressed, it is the prov:generatedAtTime of the source record entity." .
+
+bods:license
+    skos:editorialNote "Not provenance. PROV-DC leaves dct:license out of its mapping for the same reason." .
+
+bods:Closed
+    skos:editorialNote "Deliberately not mapped to prov:Invalidation or prov:invalidatedAtTime. A closed record says something ended in the world; the statement saying so is valid data. Invalidation in PROV is the end of the entity's own existence." .
+
+# ---------------------------------------------------------------------------
+# OpenCheck's own terms (oc:), as written by its rdf export
+# ---------------------------------------------------------------------------
+
+oc:evidenceStatement skos:broadMatch prov:wasDerivedFrom ;
+    skos:note "A risk signal to each statement it rests on. A direct candidate for rdfs:subPropertyOf prov:wasDerivedFrom." .
+
+oc:sourceAsOf skos:relatedMatch prov:generatedAtTime ;
+    skos:note "The source's own cut: the prov:generatedAtTime of the bulk file as the source published it. A different entity from OpenCheck's download of that file, whose time is bods:retrievedAt. This is the two-clocks rule stated as two entities." .
+
+oc:readAs skos:relatedMatch prov:Activity ;
+    skos:note "live, cached, snapshot or curated: the kind of retrieval activity. PROV has no such classification; as PROV it would be four subclasses of a retrieval activity class in the oc: namespace." .
+
+oc:softwareVersion skos:relatedMatch prov:SoftwareAgent ;
+    skos:note "A property of the running OpenCheck software, the agent the mapping activity prov:wasAssociatedWith." .
+
+oc:softwareCommit skos:relatedMatch prov:Plan ;
+    skos:note "The exact code that was followed: the mapper at this commit is the plan (prov:hadPlan) of the mapping activity." .
+
+oc:sourceId
+    skos:editorialNote "An identifier of the source within OpenCheck, used for licence lookup. Not provenance in itself; it identifies the source record's collection." .
+
+oc:linkedStatement
+    skos:editorialNote "A possible same-as link between two statements. Deliberately not mapped to prov:alternateOf, which asserts that two entities present the same thing. OpenCheck's link says they might." .
+
+oc:signalCode
+    skos:editorialNote "A value on a risk signal, not provenance. The signal's provenance is oc:evidenceStatement." .
+
+oc:confidence
+    skos:editorialNote "A value on a risk signal, not provenance. PROV has no notion of confidence." .
