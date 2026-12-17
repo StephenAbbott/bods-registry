@@ -91,7 +91,7 @@ OpenCheck's [AI summaries](https://github.com/StephenAbbott/opencheck/blob/main/
 | An analyst's decisions on the claims (accepted, disputed, needs review) | [`prov:Entity`](https://www.w3.org/TR/prov-o/#Entity), [`prov:wasDerivedFrom`](https://www.w3.org/TR/prov-o/#wasDerivedFrom) the summary |
 | The analyst | [`prov:Person`](https://www.w3.org/TR/prov-o/#Person) the decisions [`prov:wasAttributedTo`](https://www.w3.org/TR/prov-o/#wasAttributedTo) |
 
-The analyst is the one agent in this chain that OpenCheck did not record when this was written, so the PROV description has a person with no name. [Pull request 866](https://github.com/StephenAbbott/opencheck/pull/866), open on the same day, adds a reviewer name to the decisions. It is typed by the reviewer and not verified, so in PROV it is an agent known only by a self-declared name, never an authenticated identity. And PROV describes what was done, not whether doing it again gives the same text.
+The analyst is the one agent in this chain known only by their own word. OpenCheck records a reviewer name with the decisions (since [pull request 866](https://github.com/StephenAbbott/opencheck/pull/866), merged 17 December 2026). It is typed by the reviewer and not verified, so in PROV it is an agent known only by a self-declared name, never an authenticated identity. And PROV describes what was done, not whether doing it again gives the same text.
 
 ## Where BODS and PROV pull apart
 
