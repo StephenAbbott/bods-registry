@@ -20,6 +20,8 @@ A [draft alignment to FIBO](../crosswalks/bods-fibo/README.md), the EDM Council'
 3. **Some FIBO class hierarchies assert more than registers say.** FIBO makes GLEIF consolidation a kind of ownership and its global ultimate parent a kind of 100% owner, and makes every director and officer a controlling party. A mapping has to steer around these, for example to FIBO's neutral `isDirectlyConsolidatedBy` / `isUltimatelyConsolidatedBy` properties.
 4. **The codelist namespace has to be settled first.** The published 0.4.0 Turtle declares `codes:` as `https://standard.openownership.org/codelists#`; the quick reference gives `https://vocab.openownership.org/codelists#`. An alignment has to pick one.
 
+A second draft, [to W3C PROV-O](../crosswalks/bods-prov-o/README.md) on 16 December 2026, covered BODS' provenance terms (source, dates, publication details, annotations) and bore the first finding out: 21 mappings, none exact. It added two points. Seven terms are deliberately left unmapped because the obvious mapping is false: `statementDate` is a time of the source's record, not of the published statement, and a closed record is not a PROV invalidation. And the terms mapped as *broad* (`bods:source` to `prov:wasDerivedFrom`, `bods:publisher` to `prov:wasAttributedTo`, `bods:publicationDate` to `prov:generatedAtTime`) are ones where a sub-property declaration in the vocabulary itself would let PROV tools read BODS provenance with no conversion.
+
 ## Why it matters for the standard
 
 Linked data users meet BODS through other vocabularies: banks through FIBO, investigators through FollowTheMoney, statistical offices through their own models. Without a published alignment each makes its own, and the easy mistakes (FIBO's nominee-sense beneficial owner, consolidation as ownership, equivalence axioms) recur. A mapping published with the vocabulary is also where BODS can say what other models cannot carry, which is an argument for publishing BODS rather than converting it away.
@@ -39,4 +41,5 @@ No schema change. On the vocabulary's "Mapping to other terms" page:
 - BODS v0.4 vocabulary Turtle, `@prefix codes:` declaration: https://github.com/openownership/bodsld/blob/main/docs/terms/bods-vocabulary-0.4.0.ttl
 - BODS for Linked Data, Quick reference, codelist namespace: https://vocab.openownership.org/pages/3_quickref.html
 - [BODS to FIBO crosswalk, alignment Turtle and check script](../crosswalks/bods-fibo/), this repository (15 December 2026)
+- [BODS to PROV-O crosswalk, alignment Turtle, worked example and check script](../crosswalks/bods-prov-o/), this repository (16 December 2026)
 - FIBO ownership and control modules (master/latest, read 15 December 2026): https://spec.edmcouncil.org/fibo/

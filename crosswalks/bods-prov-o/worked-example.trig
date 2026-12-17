@@ -1,0 +1,185 @@
+# Worked example: one Companies House PSC, end to end, in PROV-O
+#
+# Illustration only, written 16 December 2026. Nobody publishes this: it shows
+# what a PROV description of one BODS statement would hold. Read
+# crosswalks/bods-prov-o/README.md first.
+#
+# The facts are real and were read from OpenCheck on 16 December 2026: Monzo
+# Bank Limited (company 09446231) has a person with significant control that is
+# a company, Monzo Bank Holding Group Limited, notified on form PSC02 filed
+# 30 October 2023. The statement and record ids are the ones OpenCheck gave.
+#
+# What is invented, because the republisher has no identifier for it today, is
+# marked "no id today": the run, the retrieval, the mapping, the assessment
+# and the summary. They are the activities, and they are the gap.
+#
+# The whole description sits in one named graph, the run's bundle. The
+# statement's id is the same in every run, so what a run did to it is said
+# inside that run's bundle and nowhere else.
+#
+# Licence: CC BY 4.0, bods-registry contributors.
+
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix bods: <https://vocab.openownership.org/terms#> .
+@prefix oc:   <https://opencheck.world/ns#> .
+@prefix stmt: <https://opencheck.world/statements/> .
+@prefix rec:  <https://opencheck.world/records/> .
+@prefix run:  <https://opencheck.world/runs/> .
+@prefix ch:   <https://find-and-update.company-information.service.gov.uk/company/> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# --- Outside the bundle: the bundle itself, as an entity ------------------
+
+run:example-2026-12-16 a prov:Bundle, prov:Entity ;
+    rdfs:label "Lookup run for Monzo Bank Limited, 16 December 2026 (no id today)" ;
+    prov:wasAttributedTo <https://opencheck.world/#software> .
+
+# --- The bundle ------------------------------------------------------------
+
+run:example-2026-12-16 {
+
+    # Agents ---------------------------------------------------------------
+
+    <https://www.gov.uk/government/organisations/companies-house>
+        a prov:Agent, prov:Organization ;
+        rdfs:label "Companies House" .
+
+    ch:09446231 a prov:Agent, prov:Organization ;
+        rdfs:label "Monzo Bank Limited, as the filer of its own PSC notification" .
+
+    <https://opencheck.world/#software> a prov:Agent, prov:SoftwareAgent ;
+        rdfs:label "OpenCheck" ;
+        oc:softwareVersion "2026.12.1" ;
+        prov:actedOnBehalfOf <https://opencheck.world> .
+
+    <https://opencheck.world> a prov:Agent, prov:Organization ;
+        rdfs:label "OpenCheck, the operator of the reference instance" .
+
+    # The source's side: the filing and the register record -----------------
+
+    <https://find-and-update.company-information.service.gov.uk/company/09446231/filing-history/MzM5NzMzMDY2NWFkaXF6a2N4>
+        a prov:Entity ;
+        rdfs:label "Form PSC02, filed 30 October 2023" ;
+        prov:wasAttributedTo ch:09446231 ;
+        prov:generatedAtTime "2023-10-30T00:00:00Z"^^xsd:dateTime .
+
+    # The register's PSC record. Its time is BODS statementDate: the day the
+    # source declared it. OpenCheck's source.url names the company page, not
+    # this record, so the record has no address of its own today.
+    <https://find-and-update.company-information.service.gov.uk/company/09446231/persons-with-significant-control>
+        a prov:Entity ;
+        rdfs:label "Companies House PSC record: Monzo Bank Holding Group Limited" ;
+        prov:wasAttributedTo <https://www.gov.uk/government/organisations/companies-house> ;
+        prov:hadPrimarySource <https://find-and-update.company-information.service.gov.uk/company/09446231/filing-history/MzM5NzMzMDY2NWFkaXF6a2N4> ;
+        prov:generatedAtTime "2023-09-12T00:00:00Z"^^xsd:dateTime .
+
+    # OpenCheck's side: retrieval, mapping, statement -----------------------
+
+    run:example-2026-12-16-retrieval-companies_house a prov:Activity ;
+        rdfs:label "Live read of Companies House (no id today)" ;
+        oc:readAs "live" ;
+        prov:used <https://find-and-update.company-information.service.gov.uk/company/09446231/persons-with-significant-control> ;
+        prov:wasAssociatedWith <https://opencheck.world/#software> ;
+        prov:endedAtTime "2026-12-16T21:57:22Z"^^xsd:dateTime .
+
+    run:example-2026-12-16-payload-companies_house a prov:Entity ;
+        rdfs:label "OpenCheck's copy of the Companies House answer (no id today)" ;
+        prov:wasGeneratedBy run:example-2026-12-16-retrieval-companies_house ;
+        prov:generatedAtTime "2026-12-16T21:57:22Z"^^xsd:dateTime ;
+        prov:wasQuotedFrom <https://find-and-update.company-information.service.gov.uk/company/09446231/persons-with-significant-control> .
+
+    run:example-2026-12-16-mapping-companies_house a prov:Activity ;
+        rdfs:label "map_companies_house (no id today)" ;
+        prov:used run:example-2026-12-16-payload-companies_house ;
+        prov:wasAssociatedWith <https://opencheck.world/#software> ;
+        prov:qualifiedAssociation [
+            a prov:Association ;
+            prov:agent <https://opencheck.world/#software> ;
+            prov:hadPlan <https://github.com/StephenAbbott/opencheck/blob/main/backend/opencheck/bods/mappers/companies_house.py>
+        ] .
+
+    <https://github.com/StephenAbbott/opencheck/blob/main/backend/opencheck/bods/mappers/companies_house.py>
+        a prov:Entity, prov:Plan ;
+        rdfs:label "The Companies House mapper (at the deployed commit, oc:softwareCommit)" .
+
+    # The record, and the statement that is one version of it.
+    rec:opencheck-44f0f28ffa4801dc17835ab7 a prov:Entity ;
+        rdfs:label "Relationship record: Monzo Bank Holding Group Limited over Monzo Bank Limited" .
+
+    stmt:opencheck-10c9c6c37456647634eeeb5c a prov:Entity ;
+        rdfs:label "BODS relationship statement" ;
+        prov:specializationOf rec:opencheck-44f0f28ffa4801dc17835ab7 ;
+        prov:wasGeneratedBy run:example-2026-12-16-mapping-companies_house ;
+        prov:wasDerivedFrom run:example-2026-12-16-payload-companies_house ;
+        prov:hadPrimarySource <https://find-and-update.company-information.service.gov.uk/company/09446231/persons-with-significant-control> ;
+        prov:wasAttributedTo <https://opencheck.world/#software> ;
+        # No prov:generatedAtTime: OpenCheck records the day it published the
+        # statement (BODS publicationDate), not the moment the mapper ran.
+        bods:publicationDate "2026-12-16"^^xsd:date .
+
+    # Derived output: a risk signal --------------------------------------
+    # Illustrative: this lookup raised no signal on this statement.
+
+    run:example-2026-12-16-assessment a prov:Activity ;
+        rdfs:label "Risk assessment (no id today)" ;
+        prov:used stmt:opencheck-10c9c6c37456647634eeeb5c ;
+        prov:wasAssociatedWith <https://opencheck.world/#software> .
+
+    run:example-2026-12-16-signal-1 a prov:Entity ;
+        rdfs:label "A risk signal (illustrative)" ;
+        prov:wasGeneratedBy run:example-2026-12-16-assessment ;
+        prov:wasDerivedFrom stmt:opencheck-10c9c6c37456647634eeeb5c ;
+        oc:evidenceStatement stmt:opencheck-10c9c6c37456647634eeeb5c .
+
+    # Derived output: the AI summary --------------------------------------
+    # The model sees an evidence packet, never the sources. A validator drops
+    # any claim that cites no evidence. An analyst's accept or dispute is tied
+    # to the exact text by run_id. OpenCheck did not record who the analyst
+    # was when this was written, so the reviewer is an agent with no name.
+
+    run:example-2026-12-16-packet a prov:Entity ;
+        rdfs:label "Evidence packet (facts with statement ids and a confidence)" ;
+        prov:wasDerivedFrom stmt:opencheck-10c9c6c37456647634eeeb5c .
+
+    run:example-2026-12-16-summarising a prov:Activity ;
+        rdfs:label "Generating the AI summary" ;
+        prov:used run:example-2026-12-16-packet ;
+        prov:wasAssociatedWith <https://opencheck.world/#summary-model> ;
+        prov:qualifiedAssociation [
+            a prov:Association ;
+            prov:agent <https://opencheck.world/#summary-model> ;
+            prov:hadPlan <https://opencheck.world/#summary-prompt-2026-12-10-v12>
+        ] .
+
+    <https://opencheck.world/#summary-model> a prov:Agent, prov:SoftwareAgent ;
+        rdfs:label "The language model named on the summary panel" ;
+        prov:actedOnBehalfOf <https://opencheck.world/#software> .
+
+    <https://opencheck.world/#summary-prompt-2026-12-10-v12> a prov:Entity, prov:Plan ;
+        rdfs:label "Summary prompt, version 2026-12-10-v12" .
+
+    run:example-2026-12-16-summary a prov:Entity ;
+        rdfs:label "AI summary, identified by its run_id" ;
+        prov:wasGeneratedBy run:example-2026-12-16-summarising ;
+        prov:wasDerivedFrom run:example-2026-12-16-packet .
+
+    run:example-2026-12-16-dispositions a prov:Entity ;
+        rdfs:label "Disposition sheet: accepted, disputed or needs review, per claim" ;
+        prov:wasDerivedFrom run:example-2026-12-16-summary ;
+        prov:wasAttributedTo run:example-2026-12-16-reviewer .
+
+    run:example-2026-12-16-reviewer a prov:Agent, prov:Person ;
+        rdfs:label "The analyst who reviewed the summary (not recorded today; a self-declared name once OpenCheck pull request 866 merges)" .
+
+    # The record of the run: a saved report ------------------------------
+
+    run:example-2026-12-16-saved-report a prov:Entity, prov:Collection ;
+        rdfs:label "Saved report (events, summary, dispositions), verifiable by SHA-256" ;
+        prov:hadMember stmt:opencheck-10c9c6c37456647634eeeb5c ,
+            run:example-2026-12-16-summary ,
+            run:example-2026-12-16-dispositions ;
+        prov:wasAttributedTo <https://opencheck.world/#software> .
+        # Its prov:generatedAtTime would be the report's saved_at.
+}
