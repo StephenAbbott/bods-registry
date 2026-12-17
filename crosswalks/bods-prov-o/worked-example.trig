@@ -136,8 +136,9 @@ run:example-2026-12-16 {
     # Derived output: the AI summary --------------------------------------
     # The model sees an evidence packet, never the sources. A validator drops
     # any claim that cites no evidence. An analyst's accept or dispute is tied
-    # to the exact text by run_id. OpenCheck did not record who the analyst
-    # was when this was written, so the reviewer is an agent with no name.
+    # to the exact text by run_id. OpenCheck records the reviewer's name
+    # as typed, unverified, so the reviewer is an agent known by a
+    # self-declared name only.
 
     run:example-2026-12-16-packet a prov:Entity ;
         rdfs:label "Evidence packet (facts with statement ids and a confidence)" ;
@@ -171,7 +172,7 @@ run:example-2026-12-16 {
         prov:wasAttributedTo run:example-2026-12-16-reviewer .
 
     run:example-2026-12-16-reviewer a prov:Agent, prov:Person ;
-        rdfs:label "The analyst who reviewed the summary (not recorded today; a self-declared name once OpenCheck pull request 866 merges)" .
+        rdfs:label "The analyst who reviewed the summary (OpenCheck records a self-declared, unverified name)" .
 
     # The record of the run: a saved report ------------------------------
 
