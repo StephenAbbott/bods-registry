@@ -91,3 +91,5 @@ Steps 1 and 2 are enough to pass the 0.4 schema and lib-cove-bods' additional ch
 - Corporations Canada, Federal Corporation API documentation and OpenAPI description 1.0.0 (read 17 December 2026): https://api.ised-isde.canada.ca/en/docs?api=corporation
 - Canada Business Corporations Act, R.S.C. 1985, c. C-44: https://laws-lois.justice.gc.ca/eng/acts/C-44/
 - BODS 0.4.0: https://standard.openownership.org/en/0.4.0/
+
+By Stephen Abbott Pugh, 17 December 2026. Accompanies the Medium post *[Canada has chosen the Beneficial Ownership Data Standard for its federal register](https://stephenabbottpugh.medium.com/canada-has-chosen-the-beneficial-ownership-data-standard-for-its-federal-register-ccd717995076)*. Corrections welcome.
