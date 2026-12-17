@@ -70,3 +70,4 @@ Nothing in the public documentation says what Corporations Canada could not expr
 - Federal Corporation API, `expanded` bulk dataset and single records, retrieved and validated 17 December 2026 against the BODS 0.4.0 schema: https://apigateway-passerelledapi.ised-isde.canada.ca/cc/api/v1/bulk/corporations/expanded/data (user key required)
 - BODS 0.4.0 schema: https://github.com/openownership/data-standard/tree/0.4.0/schema
 - Lionel J. Perez, "Federal beneficial ownership register at scale: How new API changes compliance", Law360 Canada, 16 December 2026: https://www.law360.ca/ca/articles/2567879
+- Stephen Abbott Pugh, "Canada has chosen the Beneficial Ownership Data Standard for its federal register" — https://stephenabbottpugh.medium.com/canada-has-chosen-the-beneficial-ownership-data-standard-for-its-federal-register-ccd717995076 (2026-12)
