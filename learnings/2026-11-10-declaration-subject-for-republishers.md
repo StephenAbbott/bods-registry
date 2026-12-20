@@ -4,8 +4,9 @@ date: "2026-11-10"
 area: "documentation"
 source: ["opencheck"]
 bods_versions: ["0.4"]
-upstream_issues: []
-status: "needs-issue"
+upstream_issues:
+  - "https://github.com/openownership/data-standard/issues/797"
+status: "raised"
 summary: "declarationSubject is defined for a single declared network; a republisher that combines several sources' records of the same subject must choose between one subject per source and one merged subject, and the standard gives no guidance."
 ---
 
@@ -23,7 +24,7 @@ Republishing and aggregating are where most BODS data is consumed, and `declarat
 
 ## Suggested change
 
-Add a paragraph to the declarations guidance for republishers. A republisher that combines sources SHOULD keep each source's network separate, each with its own subject's `recordId` as `declarationSubject`. Say explicitly that `declarationSubject` groups statements and is not a party reference. This could sit with #464 on republishing, or in a new issue.
+Add a paragraph to the declarations guidance for republishers. A republisher that combines sources SHOULD keep each source's network separate, each with its own subject's `recordId` as `declarationSubject`. Say explicitly that `declarationSubject` groups statements and is not a party reference. Raised upstream as [#797](https://github.com/openownership/data-standard/issues/797) on 20 December 2026.
 
 ## Evidence
 

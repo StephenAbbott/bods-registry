@@ -4,8 +4,9 @@ date: "2026-11-10"
 area: "serialisation"
 source: ["opencheck"]
 bods_versions: ["0.4"]
-upstream_issues: []
-status: "needs-issue"
+upstream_issues:
+  - "https://github.com/openownership/data-standard/issues/799"
+status: "raised"
 summary: "OpenCheck's RDF export had the annotation vocabulary but silently dropped every statement annotation; the serialisation docs should say annotations are part of the statement and must survive conversion, and conversion tools should be checked for it."
 ---
 
@@ -24,7 +25,7 @@ Annotations are how BODS carries provenance and caveats: "the register said X, w
 
 ## Suggested change
 
-Add a sentence to the serialisation guidance: a conversion between BODS serialisations (JSON, JSON Lines, RDF, tabular) MUST keep `annotations`, or say that it does not. Add an annotation to the RDF vocabulary's worked example, if there is one. Worth checking the BODS tabular (flatten) and RDF tools for the same gap. Needs a new upstream issue.
+Add a sentence to the serialisation guidance: a conversion between BODS serialisations (JSON, JSON Lines, RDF, tabular) MUST keep `annotations`, or say that it does not. Add an annotation to the RDF vocabulary's worked example, if there is one. Worth checking the BODS tabular (flatten) and RDF tools for the same gap. Raised upstream as [#799](https://github.com/openownership/data-standard/issues/799) on 20 December 2026.
 
 ## Evidence
 

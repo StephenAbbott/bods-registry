@@ -6,7 +6,8 @@ source: ["oecd-unsd-meip"]
 bods_versions: ["0.4"]
 upstream_issues:
   - "https://github.com/openownership/data-standard/issues/728"
-status: "needs-issue"
+  - "https://github.com/openownership/data-standard/issues/797"
+status: "raised"
 summary: "The OECD's MEIP file uses the group head's recordId as declarationSubject on every statement in a group, so each network is declared from the top down. The guidance assumes a network declared about the entity whose owners are listed, and should say whether a top-down group network is valid and how a consumer finds an affiliate's own declaration."
 ---
 
@@ -31,7 +32,7 @@ A short addition to the declarations guidance, covering both directions:
 1. Say whether a network may be declared about its top entity, with the statements listing what that entity controls. If it may, say that `declarationSubject` then names the top entity, and that a consumer should not read it as the subject of each relationship.
 2. If it may not, give the bottom-up alternative for a group register: each affiliate is its own `declarationSubject`, and its relationship to the group head belongs to the affiliate's declaration.
 
-Either answer would let the next group-register publisher choose on purpose. The question could be raised as a comment on #728, or as a new documentation issue.
+Either answer would let the next group-register publisher choose on purpose. Raised upstream as [#797](https://github.com/openownership/data-standard/issues/797) on 20 December 2026.
 
 ## Evidence
 
