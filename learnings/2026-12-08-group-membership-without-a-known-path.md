@@ -6,7 +6,8 @@ source: ["oecd-unsd-meip"]
 bods_versions: ["0.4"]
 upstream_issues:
   - "https://github.com/openownership/data-standard/issues/466"
-status: "needs-issue"
+  - "https://github.com/openownership/data-standard/issues/798"
+status: "raised"
 summary: "The OECD's MEIP register knows the immediate parent of about 15% of affiliates and classifies the rest Known, Partial or Unknown, but its BODS edition gives all 126,158 affiliates one unknownInterest, directOrIndirect unknown edge to the group head. Guidance should show how a group register publishes the known part of a chain, and how to state that membership rests on non-ownership evidence."
 ---
 
@@ -34,6 +35,8 @@ Testing the UK part of the register against the UK's register of people with sig
 
 1. **A worked example in the modelling guidance for a group register.** Publish the immediate-parent relationship where it is known, with `directOrIndirect: "direct"`. Publish the affiliate-to-head relationship as `indirect` where the path is known only in part. Use `unknown` only where nothing is known, and make the head relationship a primary relationship with the known links as components where the whole chain is known.
 2. **A way to say what a relationship rests on.** This could be guidance that the basis goes in an annotation with a stated pattern, or a structured field considered under #466. Either way, "membership established by non-ownership evidence" should be readable without parsing `details`.
+
+Raised upstream as [#798](https://github.com/openownership/data-standard/issues/798) on 20 December 2026.
 
 ## Evidence
 
